@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Torneo Americano · Quimey Pádel Low Cost</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1220;--line:rgba(255,255,255,.12);--green:#22c55e;--blue:#60a5fa;--purple:#a78bfa}
+body{font-family:Inter;background:radial-gradient(1200px 520px at 20% 0%,rgba(34,197,94,.25),transparent 55%),var(--bg);color:#e5e7eb}
+.card{background:linear-gradient(180deg,rgba(15,23,42,.6),rgba(15,23,42,.85));border:1px solid var(--line);border-radius:18px;padding:18px}
+.badge{border:1px solid rgba(34,197,94,.6);color:#86efac;padding:.18rem .6rem;border-radius:999px;font-size:.75rem}
+.h-main{color:var(--green);font-weight:800;font-size:1.9rem}
+.h-sec{color:var(--green);font-weight:800;font-size:1.25rem}
+.sub{opacity:.75;font-size:.9rem}
+table{width:100%;border-collapse:collapse}
+th,td{border-bottom:1px solid var(--line);padding:.45rem;text-align:center;font-size:.85rem}
+th{text-transform:uppercase;font-size:.7rem;letter-spacing:.08em;opacity:.75}
+input{background:#020617;border:1px solid rgba(34,197,94,.45);border-radius:8px;width:44px;color:#fff;text-align:center}
+.groupA{color:var(--blue);font-weight:700}
+.groupB{color:var(--purple);font-weight:700}
+</style>
+</head>
+
+<body class="max-w-7xl mx-auto p-6">
+
+<div class="mb-6">
+  <span class="badge">🎾 Torneo Americano · Quimey Pádel Low Cost</span>
+  <h1 class="h-main mt-2">PANEL TÉCNICO DEL TORNEO</h1>
+  <p class="sub mt-1">Clasifican los <b>3 primeros de cada grupo</b> · <b>6 parejas juegan cuartos</b></p>
+</div>
+
+<!-- GRUPOS -->
+<div class="grid lg:grid-cols-2 gap-6 mb-6">
+<div class="card">
+<h2 class="h-sec mb-2">GRUPO A</h2>
+<table>
+<tr><th>R</th><th>Pareja 1</th><th>G1</th><th>G2</th><th>Pareja 2</th></tr>
+<tr data-g="A" data-t1="A1" data-t2="A2"><td>1</td><td>Juan Carlos – Ricardo</td><td><input></td><td><input></td><td>Ale – Esteban</td></tr>
+<tr data-g="A" data-t1="A3" data-t2="A4"><td>2</td><td>Alex – Cristóbal</td><td><input></td><td><input></td><td>Abraham – Manuel</td></tr>
+<tr data-g="A" data-t1="A1" data-t2="A3"><td>3</td><td>Juan Carlos – Ricardo</td><td><input></td><td><input></td><td>Alex – Cristóbal</td></tr>
+<tr data-g="A" data-t1="A2" data-t2="A4"><td>4</td><td>Ale – Esteban</td><td><input></td><td><input></td><td>Abraham – Manuel</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h2 class="h-sec mb-2">GRUPO B</h2>
+<table>
+<tr><th>R</th><th>Pareja 1</th><th>G1</th><th>G2</th><th>Pareja 2</th></tr>
+<tr data-g="B" data-t1="B1" data-t2="B2"><td>1</td><td>Jano – Alex</td><td><input></td><td><input></td><td>Micha – Pipe</td></tr>
+<tr data-g="B" data-t1="B3" data-t2="B4"><td>2</td><td>Gonza – Cristian</td><td><input></td><td><input></td><td>Juan O – Cristian</td></tr>
+<tr data-g="B" data-t1="B1" data-t2="B3"><td>3</td><td>Jano – Alex</td><td><input></td><td><input></td><td>Gonza – Cristian</td></tr>
+<tr data-g="B" data-t1="B2" data-t2="B4"><td>4</td><td>Micha – Pipe</td><td><input></td><td><input></td><td>Juan O – Cristian</td></tr>
+</table>
+</div>
+</div>
+
+<!-- TABLAS -->
+<div class="grid md:grid-cols-2 gap-6 mb-6">
+<div class="card"><h2 class="h-sec mb-2">TABLA GRUPO A</h2><table id="tablaA"></table></div>
+<div class="card"><h2 class="h-sec mb-2">TABLA GRUPO B</h2><table id="tablaB"></table></div>
+</div>
+
+<!-- CUADRO FINAL -->
+<div class="card mb-6">
+<h2 class="h-sec mb-2">CUARTOS / SEMIS / FINAL</h2>
+<ul class="sub space-y-1">
+<li id="qf1">4to 1: A1 vs B3</li>
+<li id="qf2">4to 2: B1 vs A3</li>
+<li id="qf3">4to 3: A2 vs B2</li>
+<li id="sf">Semis: clasifican 2 mejores ganadores + mejor perdedor</li>
+<li id="final">Final</li>
+</ul>
+</div>
+
+<script>
+const names={A1:"Juan Carlos – Ricardo",A2:"Ale – Esteban",A3:"Alex – Cristóbal",A4:"Abraham – Manuel",
+             B1:"Jano – Alex",B2:"Micha – Pipe",B3:"Gonza – Cristian",B4:"Juan O – Cristian"};
+
+function empty(){return {PJ:0,PG:0,PP:0,GF:0,GC:0}}
+
+function calc(letter){
+  const t={};
+  Object.keys(names).filter(k=>k.startsWith(letter)).forEach(k=>t[k]=empty());
+  document.querySelectorAll(`tr[data-g="${letter}"]`).forEach(r=>{
+    const [i1,i2]=r.querySelectorAll("input");
+    const g1=parseInt(i1.value), g2=parseInt(i2.value);
+    if(isNaN(g1)||isNaN(g2)||g1===g2)return;
+    const a=r.dataset.t1,b=r.dataset.t2;
+    t[a].PJ++;t[b].PJ++;t[a].GF+=g1;t[a].GC+=g2;t[b].GF+=g2;t[b].GC+=g1;
+    g1>g2?(t[a].PG++,t[b].PP++):(t[b].PG++,t[a].PP++);
+  });
+  return Object.entries(t).map(([k,v])=>({id:k,name:names[k],...v,DIF:v.GF-v.GC}))
+    .sort((x,y)=>y.PG-x.PG||y.DIF-x.DIF||y.GF-x.GF);
+}
+
+function draw(letter,el){
+  const r=calc(letter);
+  el.innerHTML="<tr><th>#</th><th>Pareja</th><th>PJ</th><th>PG</th><th>PP</th><th>GF</th><th>GC</th><th>DIF</th></tr>"+
+    r.map((o,i)=>`<tr><td>${i+1}</td><td>${o.name}</td><td>${o.PJ}</td><td>${o.PG}</td><td>${o.PP}</td><td>${o.GF}</td><td>${o.GC}</td><td>${o.DIF}</td></tr>`).join("");
+  return r;
+}
+
+function recalc(){
+  const A=draw("A",tablaA), B=draw("B",tablaB);
+  if(A.length>=3&&B.length>=3){
+    qf1.textContent=`4to 1: ${A[0].name} vs ${B[2].name}`;
+    qf2.textContent=`4to 2: ${B[0].name} vs ${A[2].name}`;
+    qf3.textContent=`4to 3: ${A[1].name} vs ${B[1].name}`;
+  }
+}
+
+document.querySelectorAll("input").forEach(i=>i.addEventListener("input",recalc));
+recalc();
+</script>
+
+</body>
+</html>
